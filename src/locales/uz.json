@@ -1,0 +1,280 @@
+{
+  "common": {
+    "field": {},
+    "buttons": {
+      "backPage": "Ortga qaytish",
+      "accept": "Qabul qilish"
+    },
+    "status": {
+      "productStatus": {
+        "inTransit": "Yo'lda",
+        "inStock": "Omborxonada",
+        "received": "Qabul qilingan",
+        "sold": "Sotilgan",
+        "created": "Yaratilgan",
+        "canceled": "Bekor qilingan",
+        "accepted": "Tasdiqlangan",
+        "sent": "Jo'natilgan"
+      }
+    },
+    "table": {
+      "header": {
+        "id": "T/r",
+        "name": "Nomi",
+        "action": "Amallar",
+        "createdAt": "Yaratilgan vaqt",
+        "updatedAt": "O'zgartirilgan vaqt",
+        "productName": "Mahsulot nomi",
+        "sapCode": "SAP kodi",
+        "productCategory": "Mahsulot kategoriyasi",
+        "serialNumber": "Seriya raqami",
+        "quantity": "Miqdor",
+        "price": "Narx",
+        "totalPrice": "Jami narxi",
+        "total": "Jami",
+        "difference": "Farqi",
+        "markerNumber": "Marka raqami",
+        "warehouse": "Omborxona",
+        "limit": "Limit",
+        "remainder": "Qoldiq",
+        "fakt": "Fakt",
+        "description": "Ma'lumot",
+        "status": "Holati",
+        "documentNumber": "Hujjat raqami",
+        "documentDate": "Hujjat sanasi",
+        "orderNumber": "Buyurtma raqami",
+        "date": "Sana",
+        "firmName": "Firma nomi",
+        "cashboxName": "Kassa nomi",
+        "bankName": "Bank nomi",
+        "farmAndCashboxName": "Firma va kassa nomi",
+        "supplierName": "Yetkazib beruvchi nomi",
+        "paymentDate": "To'lov sanasi",
+        "paymentType": "To'lov turi",
+        "expenseType": "Chiqim turi",
+        "incomeType": "Kirim turi"
+      }
+    },
+    "dashboard": {
+      "title": "Boshqaruv oynasi",
+      "dashboardWarehouse": {
+        "title": "Magazin kesimida"
+      },
+      "dashboardAll": {
+        "title": "Umumiy"
+      }
+    },
+    "warehouses": {
+      "warehouse": {
+        "title": "Omborxona"
+      },
+      "products": {
+        "product": {
+          "title": "Mahsulotlar"
+        },
+        "priceList": {
+          "title": "Narxlar ro'yhati"
+        }
+      }
+    },
+    "finance": {
+      "title": "Moliya",
+      "paymentSupplier": {
+        "title": "Yetkazib beruvchiga to'lov",
+        "addPage": {
+          "titleAdd": "Yetkazib beruvchiga to'lov qilish",
+          "titleUpdate": "Yetkazib beruvchi to'lovini o'zgartirish"
+        }
+      },
+      "otherExpenseSuppliyer": {
+        "title": "Boshqa harajatlar(Yetkazib beruvchi)"
+      },
+      "otherExpensesFirm": {
+        "title": "Boshqa harajatlar(Firma)"
+      },
+      "paymentClient": {
+        "title": "Mijozga to'lov"
+      },
+      "financialAid": {
+        "title": "Finans yordam"
+      },
+      "currencyExchange": {
+        "title": "Valyuta almashuvi"
+      },
+      "balance": {
+        "title": "Balanslar",
+        "supplierBalance": {
+          "title": "Yetkazib beruvchi"
+        },
+        "bankBalance": {
+          "title": "Bank"
+        },
+        "cashboxBalance": {
+          "title": "Kassa"
+        }
+      },
+      "expense": {
+        "title": "Chiqimlar"
+      },
+      "encashment": {
+        "title": "Inkassatsiya"
+      },
+      "income": {
+        "title": "Kirimlar"
+      }
+    },
+    "sale": {
+      "title": "Sotuv",
+      "saleClient": {
+        "title": "MIjozga sotuv"
+      },
+      "reassistement": {
+        "title": "Qayta baxolash"
+      },
+      "markupprice": {
+        "title": "Qo'shimcha narx"
+      }
+    },
+    "report": {
+      "title": "Hisobot",
+      "client": {
+        "title": "Mijoz hisobot"
+      },
+      "supplier": {
+        "title": "Yetkazib beruvchi hisobot"
+      },
+      "clients": {
+        "title": "Mijozlar"
+      },
+      "cashbox": {
+        "title": "Kassa hisobot"
+      },
+      "expenseType": {
+        "title": "Chiqim turi hisobot"
+      },
+      "bank": {
+        "title": "Bank hisobot"
+      },
+      "productRevaulation": {
+        "title": "Xato sotuv"
+      },
+      "currencyDifference": {
+        "title": "Kurs tafovuti"
+      }
+    },
+    "crm": {
+      "title": "CRM",
+      "employeeAttendance": {
+        "title": "Davomat nazorati"
+      },
+      "gapAnalize": {
+        "title": "Gap analiz"
+      },
+      "employeeAbsence": {
+        "title": "Xodim yo'qligi"
+      }
+    },
+    "purchase": {
+      "title": "Xaridlar",
+      "productIncome": {
+        "title": "Mahsulot qabul qilish",
+        "productAccept": {
+          "title": "Mahsulot qabul qilish"
+        }
+      },
+      "purchases": {
+        "title": "Xaridlar"
+      },
+      "returnSupplier": {
+        "title": "Yetkazib beruvchi(Qaytarish)"
+      },
+      "returnClient": {
+        "title": "Mijozlar(Qaytarish)"
+      }
+    },
+    "productTracking": {
+      "title": "Mahsulotni kuzatish"
+    },
+    "settings": {
+      "title": "Boshqaruv",
+      "sync": {
+        "title": "Sinxronlash"
+      },
+      "role": {
+        "title": "Rollar"
+      },
+      "organization": {
+        "title": "Tashkilotlar"
+      },
+      "director": {
+        "title": "Direktor",
+        "description": "Tashkilot rahbarlari (direktorlar) ma’lumotlarini qo‘shish va boshqarish."
+      },
+      "saleBonus": {
+        "title": "Sotuvdan hodim foydasi",
+        "description": "Hodimlarning sotuvdan oladigan foyda ulushini belgilash va boshqarish."
+      },
+      "supplier": {
+        "title": "Yetkazib beruvchi"
+      },
+      "debtFromSupplier": {
+        "title": "Yetkazib beruvchidan qarz",
+        "description": "Yetkazib beruvchidan olingan qarzlar bo‘yicha ma’lumotlarni kiritish va kuzatish"
+      },
+      "employee": {
+        "title": "Hodimlar"
+      },
+      "user": {
+        "title": "Foydalanuvchi"
+      },
+      "clients": {
+        "title": "Mijozlar"
+      },
+      "currency": {
+        "title": "Valyuta"
+      },
+      "productCategory": {
+        "title": "Mahsulot kategoriyasi"
+      },
+      "bank": {
+        "title": "Bank sozlamalari"
+      },
+      "firm": {
+        "title": "Firma sozlamalari"
+      },
+      "expenseType": {
+        "title": "Chiqim turi"
+      },
+      "incomeType": {
+        "title": "Kirim turi"
+      },
+      "defaultBalance": {
+        "title": "Boshlang'ich balans",
+        "supplier": {
+          "title": "Yetkazib beruvchi"
+        },
+        "firm": {
+          "title": "Firma"
+        },
+        "client": {
+          "title": "MIjoz"
+        },
+        "cashbox": {
+          "title": "Kassa"
+        }
+      },
+      "warehouse": {
+        "title": "Skladlar"
+      },
+      "cashbox": {
+        "title": "Kassalar"
+      },
+      "managerPlan": {
+        "title": "Menejer plani"
+      },
+      "workSchedule": {
+        "title": "Ish jadvali"
+      }
+    }
+  }
+}

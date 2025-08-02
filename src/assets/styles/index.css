@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Kablammo&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+@import "tailwindcss";
+@import "antd/dist/reset.css"; /*Ant Design */
+:root {
+  color: #272727;
+  background-color: #e9e9e9;
+  --bg-color-card: #ffffff;
+  --bg-color-hover: #e9e9e968;
+  --secondary: #f3f4f6;
+  --border-base-color: #e7e7e7;
+  --bg-color-active: #e6f4ff;
+  --word-secondary: #00000070;
+  --word-secondary: #00000070;
+  --shadow-secondary: #00000027;
+  font-family: "Nunito Sans", sans-serif !important;
+}
+.dark {
+  background-color: #242526;
+  --text-base-color: #e8e6e6;
+  --border-base-color: #3e3e3e;
+
+  --bg-color-card: #141414;
+  --bg-color-hover: #e9e9e913;
+  --bg-color-active: #56b6ff56;
+  --secondary: #ffffff14;
+  --shadow-secondary: #3d3d3d55;
+  --word-secondary: #858585;
+}
+@theme {
+  --color-color-base: var(--text-base-color);
+  --color-border: var(--border-base-color);
+  --color-card-base: var(--bg-color-card);
+  --color-card-base-active: var(--bg-color-active);
+  --color-bg-hover: var(--bg-color-hover);
+  --color-secondary: var(--secondary);
+  --color-word-secondary: var(--word-secondary);
+  --color-secondary-shadow: var(--shadow-secondary);
+}
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer and Edge */
+}
+html {
+  scroll-behavior: smooth !important;
+}
+.ant-table-body {
+  scroll-behavior: smooth !important;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+h6 {
+  margin: 0px;
+}
+
+.ant-btn-icon.ant-btn-loading-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-bg-image::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.081);
+}
+
+/* rcb */
+.rcs-inner-handle {
+  background-color: #aaaaaa !important;
+}
+
+/* input number*/
+input.ant-input-number-input {
+  height: 38px;
+}
+/* menu */
+
+.ant-menu-root {
+  border: none !important;
+}
+
+.ant-menu-submenu-title {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+.ant-menu-item {
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+/* .ant-menu .ant-menu-item{
+    padding-left: 34px !important;
+} */
+.ant-menu-submenu-arrow {
+  inset-inline-end: 10px !important;
+}
+.ant-menu-inline-collapsed {
+  width: 46px !important;
+}
+
+/* Table */
+
+table td {
+  font-weight: 500;
+  font-size: 14px;
+  font-family: "Inter", sans-serif;
+}
+
+/* Table */
+
+.excel-table {
+  overflow-y: hidden !important;
+  width: 100%;
+}
+.excel-table .ant-table-body {
+  position: relative;
+  width: 100%;
+  overflow-y: hidden !important;
+}
+/* .excel-table .ant-table-body::before{
+  content: "scroll to see more";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(0deg, rgba(233, 233, 233, 0.978), transparent);
+  z-index: 10;
+} */
+
+/* editable style */
+
+.menu-pin-button {
+  opacity: 0;
+}
+.ant-menu-item-active .menu-pin-button {
+  opacity: 1;
+}
+
+.text-ellipsis-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+.text-animation-trick-parent:hover .text-ellipsis-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scrollText 10s linear infinite;
+}
+
+.text-ellipsis-content {
+  display: inline-block;
+  margin-right: 20px; /* bu 10px bo‘sh joy beradi */
+}
+
+@keyframes scrollText {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Public Sans", sans-serif;
+        display: flex;
+        justify-content: center;
+      }
+
+      .prices_list_container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .prices_list_container > .prices_list {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        padding-top: 2mm;
+        margin-bottom: 1mm;
+      }
+      .prices_list:first-child {
+        margin-top: 2.1mm;
+      }
+      .prices_list:first-child + div {
+        margin-top: 2mm;
+      }
+      .prices_list:first-child + div + div {
+        margin-top: 2mm;
+      }
+      .prices_list:first-child + div + div + div {
+        margin-top: 2mm;
+      }
+      .prices_list:not(:first-child) {
+        margin-top: 6.1mm;
+      }
+      .prices_list:not(:first-child) + div {
+        margin-top: 6mm;
+      }
+      .prices_list:not(:first-child) + div + div {
+        margin-top: 6mm;
+      }
+      .prices_list:not(:first-child) + div + div + div {
+        margin-top: 6mm;
+      }
+      .price_list {
+        border: 1px dashed black;
+        margin: -0.3px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 71mm;
+        height: 50mm;
+        padding: 8px 10px;
+      }
+
+      .price_list .price-header {
+        width: 100%;
+        font-size: 12px;
+        padding-top: 10px;
+      }
+      .price_list .price-header span {
+        position: absolute;
+        top: 5px;
+        font-size: 8px;
+      }
+      .price_list .price_header_yearly {
+        font-size: 32px;
+        font-weight: 500;
+        text-align: right;
+        line-height: 17px;
+        margin-bottom: 7px;
+      }
+      .price_list .price_header_yearly span {
+        font-size: 10px;
+        margin-left: -8px;
+      }
+      .price-header p:nth-child(1) {
+        height: 32px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        line-clamp: 2;
+      }
+      .price_mid_month_money_text {
+        display: flex;
+      }
+      .price_mid_month_money {
+        font-size: 8px;
+      }
+      table tr {
+        font-size: 8px;
+      }
+      table tr th:first-child {
+        text-align: left;
+        font-size: 9px;
+      }
+      table tr th:nth-child(2) {
+        font-size: 9px;
+
+        text-align: right;
+        width: 95px;
+      }
+      table tr td {
+        padding: 1px 0;
+        padding-left: 5px;
+      }
+      .price_mid_month_text {
+        font-size: 8px;
+      }
+      .price_mid_month_money_tex_barcode_parent {
+        display: flex;
+        position: relative;
+      }
+      .price_mid_month_money_tex_barcode_parent .barcode {
+        right: -10px;
+        position: absolute;
+        bottom: -50px;
+        display: flex;
+        rotate: 180deg;
+        justify-content: right;
+      }
+      .price_mid_month_money_tex_barcode_parent .barcode svg {
+        background-color: transparent !important;
+      }
+      .footer_mono {
+        display: flex;
+        width: 100%;
+      }
+      .footer_mono .footer_mono_child {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        width: 100%;
+        height: 100%;
+      }
+
+      .footer_mono .footer_mono_child .footer_mono_child_sapcode {
+        font-size: 9px;
+      }
+      .footer_mono .footer_mono_child .footer_mono_child_title {
+        font-weight: 600;
+      }
+
+      .price_list .name_barcode {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .price_list .name_barcode .title {
+        width: 247px;
+        margin-top: 10px;
+        font-size: 15px;
+        text-align: center;
+      }
+
+      .price_list .name_barcode .barcode {
+        display: flex;
+        justify-content: center;
+        width: 74mm;
+      }
+
+      .price_list .price {
+        font-size: 24px;
+        margin-top: 5px;
+        font-weight: 500;
+      }
+
+      @media print {
+        .prices_list {
+          page-break-before: always;
+        }
+
+        .prices_list_container {
+          display: block;
+        }
+
+        .price_list {
+          page-break-inside: avoid;
+        }
+
+        .prices_list:last-child {
+          page-break-after: auto;
+        }
+      }
+      .barcode_has {
+        display: flex;
+      }
+
+      .barcode_has .barcode {
+        bottom: -8px;
+      }
+      /* .barcode_has {
+        display: flex;
+        justify-content: center;
+      } */
+      /* .barcode_has .barcode {
+        width: 100%;
+        rotate: 0deg;
+        right: 0;
+        bottom: -32px;
+        display: flex;
+        justify-content: center;
+      } */
+      /* .barcode_has .barcode svg {
+        width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        justify-content: center !important;
+        
+      } */
+      .has_simplement {
+        height: 90px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        justify-content: center;
+        align-items: center;
+      }
+      .has_simplement .has_simplement_child_sellPrice {
+        position: absolute;
+        width: auto;
+        display: flex;
+        gap: 1px;
+        left: 0;
+        font-size: 10px !important;
+        bottom: 5px;
+      }
+      .has_simplement .twelwe_text {
+        position: absolute;
+        right: 0;
+        font-size: 16px;
+        top: 8px;
+        font-weight: 500;
+      }
+      .has_simplement .has_simplement_child_sellPrice p {
+        font-size: 10px !important;
+      }
+      .has_simplement div span {
+        font-size: 16px !important;
+      }
+      .has_simplement_line {
+        font-size: 18px !important;
+      }
+      .has_simplement_line p {
+        line-clamp: 1 !important;
+        height: 41px !important;
+        text-overflow: ellipsis !important;
+        overflow: hidden !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="prices_list_container">
+      <div class="prices_list"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/jsbarcode/3.3.20/JsBarcode.all.min.js"></script>
+    <script>
+      const serialNumbers = JSON.parse(localStorage.getItem("priceList"));
+      const priceSpace = (price) => {
+        return parseInt(price)
+          .toString()
+          .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      };
+      const prices_list = document.querySelector(".prices_list");
+      let currentBatch = [];
+      serialNumbers.forEach((item, index) => {
+        if (currentBatch.length === 16) {
+          const batchHTML = currentBatch
+            .map((barcodeItem, batchIndex) => {
+              const barcodeId = `barcode-${index}-${batchIndex}`;
+              if (barcodeItem.hasInstallment) {
+                return `
+              <div class="price_list">
+            <div>
+              <div class="price-header line">
+                <span>${barcodeItem.parentProductName}</span>
+                <p style="height: 28px;">${barcodeItem.product}</p>
+                <p>12 oyga</p>
+              </div>
+              <div class="price_header_yearly">
+                ${priceSpace(barcodeItem.twelveMonthPrice)} <span>so'm</span>
+              </div>
+               <div class="price_mid_month_money_tex_barcode_parent">
+                  <div class="price_mid_month_money">
+                      <table>
+                        <tr>
+                      <th>Mahsulot narxi</th>
+                      <th>${priceSpace(barcodeItem.sellingPrice)}</th>
+                        <td>so'm</td>
+                      </tr>
+                      <tr>
+                      <th>9 oyga</th>
+                      <th>${priceSpace(barcodeItem.nineMonthPrice)}</th>
+                        <td>so'm</td>
+                      </tr>
+                      <tr>
+                      <th>6 oyga</th>
+                      <th>${priceSpace(barcodeItem.sixMonthPrice)}</th>
+                        <td>so'm</td>
+                      </tr>                    
+                      <tr>
+                      <th>3 oyga</th>
+                      <th>${priceSpace(barcodeItem.threeMonthPrice)}</th>
+                        <td>so'm</td>
+                  </tr>
+                </table>
+                  </div>
+                  <div class="barcode">
+                    <svg id="${barcodeId}"></svg>
+                  </div>
+               </div>
+            </div>
+             <div class="footer_mono">
+              <div class="footer_mono_child">
+                <div class="footer_mono_child_sapcode">
+                  <p style="font-size:9px">${barcodeItem.code}</p>
+                  <p>${barcodeItem.sapCode}</p>
+                    <span>${new Date().toLocaleDateString("en-GB")}</span>
+                </div>
+              </div>
+             </div>
+            </div>
+        </div>
+            `;
+              } else {
+                return `
+            <div class="price_list">
+            <div>
+              <div class="price-header line has_simplement_line">
+                <span>${barcodeItem.parentProductName}</span>
+                <p>${barcodeItem.product}</p>
+              </div>
+               <div class="price_header_yearly has_simplement">
+                <p class="twelwe_text">12 oyga</p>
+                <div>
+                  ${priceSpace(barcodeItem.twelveMonthPrice)} <span>so'm</span>
+                </div>
+                 <div class="has_simplement_child_sellPrice">
+                 Mahsulot narxi: ${priceSpace(barcodeItem.sellingPrice)} <p>so'm</p>
+                </div>
+              </div>
+            </div>
+             <div class="footer_mono">
+              <div class="footer_mono_child barcode_has">
+                <div class="footer_mono_child_sapcode">
+                  <p style="font-size:9px">${barcodeItem.code}</p>
+                  <p>${barcodeItem.sapCode}</p>
+                  <span>${new Date().toLocaleDateString("en-GB")}</span>
+                </div>
+                   <div class="price_mid_month_money_tex_barcode_parent">
+                    <div class="barcode">
+                      <svg id="${barcodeId}"></svg>
+                    </div>
+                   </div>
+              </div>
+             </div>
+            </div>
+        </div>
+          `;
+              }
+            })
+            .join("");
+          prices_list.innerHTML += `<div class="prices_list">${batchHTML}</div>`;
+          currentBatch = [];
+        }
+        currentBatch.push(item);
+      });
+
+      if (currentBatch.length > 0) {
+        const batchHTML = currentBatch
+          .map((barcodeItem, batchIndex) => {
+            const barcodeId = `barcode-last-${batchIndex}`;
+            if (barcodeItem.hasInstallment) {
+              return `
+            <div class="price_list">
+            <div>
+              <div class="price-header line">
+                <span>${barcodeItem.parentProductName}</span>
+                <p style="height: 28px;">${barcodeItem.product}</p>
+                <p>12 oyga</p>
+              </div>
+              <div class="price_header_yearly">
+                ${priceSpace(barcodeItem.twelveMonthPrice)} <span>so'm</span>
+              </div>
+               <div class="price_mid_month_money_tex_barcode_parent">
+                  <div class="price_mid_month_money">
+                      <table>
+                        <tr>
+                      <th>Mahsulot narxi</th>
+                      <th>${priceSpace(barcodeItem.sellingPrice)}</th>
+                        <td>so'm</td>
+                      </tr>
+                      <tr>
+                      <th>9 oyga</th>
+                      <th>${priceSpace(barcodeItem.nineMonthPrice)}</th>
+                        <td>so'm</td>
+                      </tr>
+                      <tr>
+                      <th>6 oyga</th>
+                      <th>${priceSpace(barcodeItem.sixMonthPrice)}</th>
+                        <td>so'm</td>
+                      </tr>                    
+                      <tr>
+                      <th>3 oyga</th>
+                      <th>${priceSpace(barcodeItem.threeMonthPrice)}</th>
+                        <td>so'm</td>
+                  </tr>
+                </table>
+                  </div>
+                  <div class="barcode">
+                    <svg id="${barcodeId}"></svg>
+                  </div>
+               </div>
+            </div>
+             <div class="footer_mono">
+              <div class="footer_mono_child">
+                <div class="footer_mono_child_sapcode">
+                  <p style="font-size:9px">${barcodeItem.code}</p>
+                  <p>${barcodeItem.sapCode}</p>
+                  <span>${new Date().toLocaleDateString("en-GB")}</span>
+                </div>
+                <div class="footer_mono_child_title">
+                </div>
+              </div>
+             </div>
+            </div>
+        </div>
+          `;
+            } else {
+              return `
+            <div class="price_list">
+            <div>
+              <div class="price-header line has_simplement_line">
+                <span>${barcodeItem.parentProductName}</span>
+                <p>${barcodeItem.product}</p>
+
+              </div>
+              <div class="price_header_yearly has_simplement">
+                <p class="twelwe_text">12 oyga</p>
+                <div>
+                  ${priceSpace(barcodeItem.twelveMonthPrice)} <span>so'm</span>
+                </div>
+                 <div class="has_simplement_child_sellPrice">
+                 Mahsulot narxi: ${priceSpace(barcodeItem.sellingPrice)} <p>so'm</p>
+                </div>
+              </div>
+            </div>
+             <div class="footer_mono">
+              <div class="footer_mono_child barcode_has">
+                <div class="footer_mono_child_sapcode">
+                  <p style="font-size:9px">${barcodeItem.code}</p>
+                  <p>${barcodeItem.sapCode}</p>
+                  <span>${new Date().toLocaleDateString("en-GB")}</span>
+                </div>
+                   <div class="price_mid_month_money_tex_barcode_parent">
+                    <div class="barcode">
+                      <svg id="${barcodeId}"></svg>
+                    </div>
+                   </div>
+              </div>
+             </div>
+            </div>
+        </div>
+          `;
+            }
+          })
+          .join("");
+        prices_list.innerHTML += `<div class="prices_list">${batchHTML}</div>`;
+      }
+
+      document
+        .querySelectorAll(".price_list .barcode svg")
+        .forEach((svg, index) => {
+          JsBarcode(svg, serialNumbers[index].sapCode, {
+            height: 37,
+            displayValue: true,
+            fontSize: 0,
+            width: 0.6,
+            fontFamily: "sans-serif",
+          });
+        });
+    </script>
+  </body>
+</html>

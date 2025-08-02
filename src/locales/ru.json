@@ -1,0 +1,198 @@
+{
+  "common": {
+    "field": {},
+    "dashboard": {
+      "title": "Boshqaruv oynasi",
+      "dashboardWarehouse": {
+        "title": "Omborxona kesimida"
+      },
+      "dashboardAll": {
+        "title": "Umumiy"
+      }
+    },
+    "warehouses": {
+      "warehouse": {
+        "title": "Omborxona"
+      },
+      "products": {
+        "product": {
+          "title": "Mahsulotlar"
+        },
+        "priceList": {
+          "title": "Narxlar ro'yhati"
+        }
+      }
+    },
+    "finance": {
+      "title": "Moliya",
+      "paymentSupplier": {
+        "title": "Yetkazib beruvchiga to'lov"
+      },
+      "otherExpenseSuppliyer": {
+        "title": "Boshqa harajatlar(Yetkazib beruvchi)"
+      },
+      "otherExpensesFirm": {
+        "title": "Boshqa harajatlar(Firma)"
+      },
+      "paymentClient": {
+        "title": "Mijozga to'lov"
+      },
+      "financialAid": {
+        "title": "Finans yordam"
+      },
+      "currencyExchange": {
+        "title": "Valyuta almashuvi"
+      },
+      "balance": {
+        "title": "Balanslar",
+        "supplierBalance": {
+          "title": "Yetkazib beruvchi"
+        },
+        "bankBalance": {
+          "title": "Bank"
+        },
+        "cashboxBalance": {
+          "title": "Kassa"
+        }
+      },
+      "expense": {
+        "title": "Chiqimlar"
+      },
+      "income": {
+        "title": "Kirimlar"
+      }
+    },
+    "sale": {
+      "title": "Sotuv",
+      "saleClient": {
+        "title": "MIjozga sotuv"
+      },
+      "reassistement": {
+        "title": "Qayta baxolash"
+      }
+    },
+    "report": {
+      "title": "Hisobot",
+      "client": {
+        "title": "Mijoz hisobot"
+      },
+      "supplier": {
+        "title": "Yetkazib beruvchi hisobot"
+      },
+      "clients": {
+        "title": "Mijozlar"
+      },
+      "cashbox": {
+        "title": "Kassa hisobot"
+      },
+      "expenseType": {
+        "title": "Chiqim turi hisobot"
+      },
+      "bank": {
+        "title": "Bank hisobot"
+      },
+      "productRevaulation": {
+        "title": "Xato sotuv"
+      },
+      "currencyDifference": {
+        "title": "Kurs tafovuti"
+      }
+    },
+    "crm": {
+      "title": "CRM",
+      "employeeAttendance": {
+        "title": "Davomat nazorati"
+      },
+      "gapAnalize": {
+        "title": "Gap analiz"
+      },
+      "employeeAbsence": {
+        "title": "Xodim yo'qligi"
+      }
+    },
+    "purchase": {
+      "title": "Xaridlar",
+      "productIncome": {
+        "title": "Mahsulot kirimi"
+      },
+      "returnSupplier": {
+        "title": "Yetkazib beruvchi(Qaytarish)"
+      },
+      "returnClient": {
+        "title": "Mijozlar(Qaytarish)"
+      }
+    },
+    "productTracking": {
+      "title": "Mahsulotni kuzatish"
+    },
+    "settings": {
+      "title": "Boshqaruv",
+      "sync": {
+        "title": "Sinxronlash"
+      },
+      "role": {
+        "title": "Rollar"
+      },
+      "organization": {
+        "title": "Tashkilotlar"
+      },
+      "supplier": {
+        "title": "Yetkazib beruvchi"
+      },
+      "employee": {
+        "title": "Hodimlar"
+      },
+      "organizationEmployee": {
+        "title": "Tashkilot hodimlari"
+      },
+      "clients": {
+        "title": "Mijozlar"
+      },
+      "currency": {
+        "title": "Valyuta"
+      },
+      "productCategory": {
+        "title": "Mahsulot kategoriyasi"
+      },
+      "bank": {
+        "title": "Bank sozlamalari"
+      },
+      "firm": {
+        "title": "Firma sozlamalari"
+      },
+      "expenseType": {
+        "title": "Chiqim turi"
+      },
+      "incomeType": {
+        "title": "Kirim turi"
+      },
+      "defaultBalance": {
+        "title": "Boshlang'ich balans",
+        "supplier": {
+          "title": "Yetkazib beruvchi"
+        },
+        "firm": {
+          "title": "Firma"
+        },
+        "client": {
+          "title": "MIjoz"
+        },
+        "cashbox": {
+          "title": "Kassa"
+        }
+      },
+      "warehouse": {
+        "title": "Skladlar"
+      },
+      "cashbox": {
+        "title": "Kassalar"
+      },
+      "managerPlan": {
+        "title": "Menejer plani"
+      },
+      "workSchedule": {
+        "title": "Ish jadvali"
+      }
+    }
+  }
+}
