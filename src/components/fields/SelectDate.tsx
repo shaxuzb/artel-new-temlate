@@ -4,14 +4,17 @@ import { FieldProps } from "@/interface/interface";
 import { DatePicker, Form, FormProps } from "antd";
 import dayjs from "dayjs";
 import { FormikProps } from "formik";
+import { get } from "lodash";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
 interface SelectDateProps {
   label?: string;
   formik: FormikProps<FieldProps> | any;
+  validation?: boolean;
   fieldName: string;
   disabled?: boolean;
+  height?: string;
   marginBottom?: string;
 }
 
@@ -20,7 +23,14 @@ const SelectDate: React.FC<SelectDateProps> = (props) => {
   const dateFormat = "YYYY-MM-DDTHH:mm";
   const today = dayjs();
   // const axiosPrivate = useAxios();
-  const { label = "", formik, fieldName = "", disabled = false } = props;
+  const {
+    label = "",
+    formik,
+    fieldName = "",
+    height = "38px",
+    validation = true,
+    disabled = false,
+  } = props;
   // const { data, isFetching, isLoading } = useQuery({
   //   queryKey: [fieldName],
   //   queryFn: async () => {
@@ -30,17 +40,27 @@ const SelectDate: React.FC<SelectDateProps> = (props) => {
   // });
   return (
     <Form.Item<FormProps>
-      className="!flex !flex-col"
+      className={`!flex !flex-col ${validation ? "" : "!mb-0"}`}
       label={label === "" ? false : t(label)}
       validateStatus={
-        formik.touched[fieldName] && formik.errors[fieldName] ? "error" : ""
+        validation &&
+        get(formik.touched, fieldName) &&
+        get(formik.errors, fieldName)
+          ? "error"
+          : ""
       }
-      help={formik.touched[fieldName] && formik.errors[fieldName]}
+      help={
+        validation &&
+        get(formik.touched, fieldName) &&
+        get(formik.errors, fieldName)
+      }
       rules={[{ required: true, message: "Please input your password!" }]}
     >
       <DatePicker
         value={
-          formik.values[fieldName] ? dayjs(formik.values[fieldName]) : null
+          get(formik.values, fieldName)
+            ? dayjs(get(formik.values, fieldName))
+            : null
         }
         format={"DD.MM.YYYY"}
         onChange={(event) => {
@@ -56,7 +76,7 @@ const SelectDate: React.FC<SelectDateProps> = (props) => {
         className={`${disabled ? "disabled" : ""} mono !w-full`}
         style={{
           backgroundColor: "transparent",
-          height: "38px",
+          height: height,
         }}
       />
     </Form.Item>

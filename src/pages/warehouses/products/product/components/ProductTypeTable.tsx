@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { MdDelete, MdEdit } from "react-icons/md";
 import AddProductTypeModal from "./AddProductTypeModal";
 import LineClampCell from "@/components/tables/components/LineClampCell";
+import CategoryChangeModal from "./CategoryChangeModal";
 interface ProductTypeTableProps {
   tableData: ProductTypeChildrenData[];
   formik?: FormikProps<FieldProps> | any;
@@ -13,11 +14,13 @@ interface ProductTypeTableProps {
   openEditModal?: boolean;
   setOpenEditModal?: React.Dispatch<React.SetStateAction<boolean>>;
 }
+
 const ProductTypeTable: FC<ProductTypeTableProps> = (props) => {
   const { tableData, formik, fieldName, openEditModal, setOpenEditModal } =
     props;
   const { t } = useTranslation();
   const [editItem, setEditItem] = useState<ProductTypeChildrenData>();
+  const [editCategoryItem, setEditCategoryItem] = useState<ProductTypeChildrenData | null>(null);
   const tableColumnLabels: TableColumnType<ProductTypeChildrenData>[] = [
     { dataIndex: "idIndex", title: t("common.table.header.id"), width: 70 },
     {
@@ -37,6 +40,26 @@ const ProductTypeTable: FC<ProductTypeTableProps> = (props) => {
       title: t("common.table.header.sapCode"),
       align: "center",
       width: 150,
+    },
+    {
+      dataIndex: "productCategory",
+      title: t("Kategoriya"),
+      align: "center",
+      width: 150,
+      onCell: (record) => {
+        return {
+          onClick: () => {
+            if (record.new) {
+              alert(
+                "Saqlanmangan mahsulotni kategoriyasini o'zgartirish mumkun emas"
+              );
+            } else {
+              setEditCategoryItem(record);
+            }
+          },
+          className: "cursor-pointer",
+        };
+      },
     },
     {
       dataIndex: "stateId",
@@ -116,6 +139,14 @@ const ProductTypeTable: FC<ProductTypeTableProps> = (props) => {
         pagination={false}
         className="mt-3"
       />
+      {!!editCategoryItem && (
+        <CategoryChangeModal
+          open={!!editCategoryItem}
+          setEditItem={setEditCategoryItem}
+          editItem={editCategoryItem}
+          formik={formik}
+        />
+      )}
       {openEditModal && (
         <AddProductTypeModal
           formik={formik}

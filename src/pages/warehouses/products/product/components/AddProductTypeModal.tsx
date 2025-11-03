@@ -19,15 +19,16 @@ const schemaAuth = yup.object({
   description: yup.string().notRequired(),
   sapCode: yup.string().required("Sab kod kiriting"),
   stateId: yup.number().required("Sab kod kiriting"),
-  counterPartyId: yup.number().required("Yetkazib beruvchi majburiy"),
+  productCategoryId: yup.number().required("Yetkazib beruvchi majburiy"),
 });
 interface initialValuesProps {
   idIndex?: number;
   name: string;
   description: string;
   sapCode: string;
-  counterPartyId: number | null;
-  counterParty: string | null;
+  productCategoryId: number | null;
+  productCategory: string | null;
+  new?: boolean;
   stateId: number | null;
 }
 const AddProductTypeModal: FC<ModalPros> = (props) => {
@@ -38,8 +39,9 @@ const AddProductTypeModal: FC<ModalPros> = (props) => {
       name: "",
       description: "",
       sapCode: "",
-      counterPartyId: null,
-      counterParty: "",
+      productCategoryId: null,
+      productCategory: "",
+      new: false,
       stateId: 1,
     },
     validationSchema: schemaAuth,
@@ -86,14 +88,12 @@ const AddProductTypeModal: FC<ModalPros> = (props) => {
         name: editItem.name,
         sapCode: editItem.sapCode,
         stateId: editItem.stateId,
-        counterPartyId: editItem.counterPartyId,
-        counterParty: editItem.counterParty,
+        productCategoryId: editItem.productCategoryId,
+        productCategory: editItem.productCategory,
         idIndex: editItem.idIndex,
       });
     }
   }, []);
-  console.log(formikProduct.values);
-
   return (
     <Modal
       title={"Hodim yaratish"}
@@ -111,15 +111,17 @@ const AddProductTypeModal: FC<ModalPros> = (props) => {
           <Col span={24}>
             <InputText label="Nomi" formik={formikProduct} fieldName="name" />
           </Col>
-          <Col span={24}>
-            <SelectCustom
-              label="Yetkazib beruvchi"
-              path="manual/counterpartyselectlist"
-              formik={formikProduct}
-              fieldName="counterPartyId"
-              getFieldName="counterParty"
-            />
-          </Col>
+          {!editItem && (
+            <Col span={24}>
+              <SelectCustom
+                label="Mahsulot kategoriyasi"
+                path="manual/productcategoryselectlist"
+                formik={formikProduct}
+                fieldName="productCategoryId"
+                getFieldName="productCategory"
+              />
+            </Col>
+          )}
           <Col span={24}>
             <InputText
               label="Ma'lumot"

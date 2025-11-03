@@ -4,6 +4,7 @@ import { useAppSelector } from "@/store/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { Form, FormProps, Select } from "antd";
 import { FormikProps } from "formik";
+import { get } from "lodash";
 import React from "react";
 import { useTranslation } from "react-i18next";
 
@@ -13,6 +14,8 @@ interface SelectCustomProps {
   fieldName: string;
   refetchSync?: string;
   getFieldName?: string | null;
+  height?: string;
+  validation?: boolean;
   path: string;
   disabled?: boolean;
   marginBottom?: string;
@@ -30,7 +33,9 @@ const SelectCustom: React.FC<SelectCustomProps> = (props) => {
     fieldName = "",
     isPossibleBorrow = false,
     getFieldName = null,
+    validation = true,
     refetchSync,
+    height = "38px",
     path,
     isOrganizationId = false,
     disabled = false,
@@ -43,7 +48,7 @@ const SelectCustom: React.FC<SelectCustomProps> = (props) => {
           ...(isOrganizationId && {
             warehouseId: warehouseId,
           }),
-          ...(isPossibleBorrow  && { isPossibleBorrow: true }),
+          ...(isPossibleBorrow && { isPossibleBorrow: true }),
         },
       });
       return response && response.data;
@@ -51,16 +56,24 @@ const SelectCustom: React.FC<SelectCustomProps> = (props) => {
   });
   return (
     <Form.Item<FormProps>
-      className="!flex !flex-col"
+      className={`!flex !flex-col ${validation ? "" : "!mb-0"}`}
       label={label === "" ? false : t(label)}
       validateStatus={
-        formik.touched[fieldName] && formik.errors[fieldName] ? "error" : ""
+        validation &&
+        get(formik.touched, fieldName) &&
+        get(formik.errors, fieldName)
+          ? "error"
+          : ""
       }
-      help={formik.touched[fieldName] && formik.errors[fieldName]}
+      help={
+        validation &&
+        get(formik.touched, fieldName) &&
+        get(formik.errors, fieldName)
+      }
       rules={[{ required: true, message: "Please input your password!" }]}
     >
       <Select
-        value={formik.values[fieldName]}
+        value={get(formik.values, fieldName)}
         loading={isFetching || isLoading}
         onSelect={(event, selectValue) => {
           let value = event;
@@ -80,7 +93,7 @@ const SelectCustom: React.FC<SelectCustomProps> = (props) => {
         disabled={disabled}
         style={{
           backgroundColor: "transparent",
-          height: "38px",
+          height: height,
         }}
       />
     </Form.Item>

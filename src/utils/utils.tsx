@@ -23,7 +23,7 @@ export function customPhoneNumber(number: string) {
 }
 export function customDate(date: string | undefined) {
   const format = "DD.MM.YYYY HH:mm";
-  return dayjs(date).format(format);
+  return date ? dayjs(date).format(format):"-";
 }
 export const customState = (stateId: number) => {
   return (

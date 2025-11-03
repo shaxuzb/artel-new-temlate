@@ -142,6 +142,8 @@ export interface ProductData {
 export interface ProductTypeChildrenData {
   id: number;
   name: string;
+  productCategoryId: number;
+  productCategory: string;
   sapCode: string;
   description: string | null;
   productTypeId: number;
